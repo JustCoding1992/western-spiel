@@ -25,6 +25,13 @@ ul{list-style:none}
 li{padding:8px 0;border-bottom:1px dashed var(--line)}
 time{display:inline-block;min-width:110px;color:var(--accent)}
 footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.gal img{aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:4px}
+dialog{margin:auto;width:min(96vw,1200px);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px}
+dialog::backdrop{background:#000d}
+dialog img{max-height:78vh;object-fit:contain}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px}
+dialog button{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -47,7 +54,7 @@ footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
 
 <section>
 <h2>Aus dem laufenden Testlevel</h2>
-<figure><video controls preload="metadata" poster="img/haus_aussen.jpg" src="video/gewehr_spieltest.mp4"></video>
+<figure><video controls preload="metadata" poster="img/haus_aussen.jpg" src="video/gewehr_spieltest_stumm.mp4"></video>
 <figcaption>Spieltest Repetiergewehr: zielen, laden, schießen, ansehen</figcaption></figure>
 <div class="grid">
 <figure><img src="img/haus_laden.jpg" alt="Innenraum eines Ladens mit Theke und Regalen"><figcaption>Testhaus: Laden von innen</figcaption></figure>
@@ -68,6 +75,30 @@ footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
 <figure><img src="img/sattel.jpg" alt="Ledersattel"><figcaption>Sattel (mit KI erzeugt)</figcaption></figure>
 <figure><img src="img/blasebalg.jpg" alt="Blasebalg"><figcaption>Blasebalg (mit KI erzeugt)</figcaption></figure>
 <figure><img src="img/hammer.jpg" alt="Schmiedehammer"><figcaption>Schmiedehammer (mit KI erzeugt)</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>Bildergalerie</h2>
+<div class="gal">
+<a href="img/galerie/beschuss.jpg" data-c="Beschuss im Testlevel"><img src="img/galerie/klein/beschuss.jpg" alt="Beschuss im Testlevel" loading="lazy"></a>
+<a href="img/galerie/einsturz.jpg" data-c="Haus nach dem Einsturz"><img src="img/galerie/klein/einsturz.jpg" alt="Haus nach dem Einsturz" loading="lazy"></a>
+<a href="img/galerie/veranda.jpg" data-c="Testhaus: Veranda"><img src="img/galerie/klein/veranda.jpg" alt="Testhaus: Veranda" loading="lazy"></a>
+<a href="img/galerie/fahndung.jpg" data-c="Testhaus: Steckbrief an der Veranda"><img src="img/galerie/klein/fahndung.jpg" alt="Testhaus: Steckbrief an der Veranda" loading="lazy"></a>
+<a href="img/galerie/rueckseite.jpg" data-c="Testhaus: Rückseite"><img src="img/galerie/klein/rueckseite.jpg" alt="Testhaus: Rückseite" loading="lazy"></a>
+<a href="img/galerie/laden.jpg" data-c="Testhaus: Ladenraum"><img src="img/galerie/klein/laden.jpg" alt="Testhaus: Ladenraum" loading="lazy"></a>
+<a href="img/galerie/hinterzimmer.jpg" data-c="Testhaus: Hinterzimmer"><img src="img/galerie/klein/hinterzimmer.jpg" alt="Testhaus: Hinterzimmer" loading="lazy"></a>
+<a href="img/galerie/kammer.jpg" data-c="Repetiergewehr: offene Kammer"><img src="img/galerie/klein/kammer.jpg" alt="Repetiergewehr: offene Kammer" loading="lazy"></a>
+<a href="img/galerie/hahn.jpg" data-c="Repetiergewehr: Hahn"><img src="img/galerie/klein/hahn.jpg" alt="Repetiergewehr: Hahn" loading="lazy"></a>
+<a href="img/galerie/visier.jpg" data-c="Repetiergewehr: Visier"><img src="img/galerie/klein/visier.jpg" alt="Repetiergewehr: Visier" loading="lazy"></a>
+<a href="img/galerie/muendung.jpg" data-c="Repetiergewehr: Mündung"><img src="img/galerie/klein/muendung.jpg" alt="Repetiergewehr: Mündung" loading="lazy"></a>
+<a href="img/galerie/schaft.jpg" data-c="Repetiergewehr: Schaft"><img src="img/galerie/klein/schaft.jpg" alt="Repetiergewehr: Schaft" loading="lazy"></a>
+<a href="img/galerie/revolver_seite.jpg" data-c="Revolver: Seitenansicht"><img src="img/galerie/klein/revolver_seite.jpg" alt="Revolver: Seitenansicht" loading="lazy"></a>
+<a href="img/galerie/trommel.jpg" data-c="Revolver: Trommel"><img src="img/galerie/klein/trommel.jpg" alt="Revolver: Trommel" loading="lazy"></a>
+<a href="img/galerie/griff.jpg" data-c="Revolver: Griff"><img src="img/galerie/klein/griff.jpg" alt="Revolver: Griff" loading="lazy"></a>
+<a href="img/galerie/holzstapel.jpg" data-c="Holzstapel (mit KI erzeugt)"><img src="img/galerie/klein/holzstapel.jpg" alt="Holzstapel (mit KI erzeugt)" loading="lazy"></a>
+<a href="img/galerie/waschschuessel.jpg" data-c="Waschschüssel mit Krug (mit KI erzeugt)"><img src="img/galerie/klein/waschschuessel.jpg" alt="Waschschüssel mit Krug (mit KI erzeugt)" loading="lazy"></a>
+<a href="img/galerie/spucknapf.jpg" data-c="Spucknapf (mit KI erzeugt)"><img src="img/galerie/klein/spucknapf.jpg" alt="Spucknapf (mit KI erzeugt)" loading="lazy"></a>
 </div>
 </section>
 
@@ -94,5 +125,14 @@ footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
 
 <footer>Alle Bilder zeigen einen frühen Entwicklungsstand. Die Arme in den Spielszenen sind Platzhalter aus der Unreal-Vorlage. Bei der Erstellung der Assets werden KI-Werkzeuge eingesetzt. Haustexturen: Poly Haven (CC0). Unreal Engine ist eine Marke von Epic Games, Inc.</footer>
 </main>
+<dialog id="lb"><img id="lbi" alt=""><div class="bar"><button id="zur" aria-label="Voriges Bild">&#8592;</button><span id="lbc"></span><button id="vor" aria-label="Nächstes Bild">&#8594;</button><button id="zu">Schließen</button></div></dialog>
+<script>
+const a=[...document.querySelectorAll('.gal a')],d=document.getElementById('lb');let n=0;
+function z(i){n=(i+a.length)%a.length;lbi.src=a[n].getAttribute('href');lbi.alt=lbc.textContent=a[n].dataset.c}
+a.forEach((e,i)=>e.onclick=v=>{v.preventDefault();z(i);d.showModal()});
+zur.onclick=()=>z(n-1);vor.onclick=()=>z(n+1);zu.onclick=()=>d.close();
+d.onclick=v=>{if(v.target===d)d.close()};
+d.onkeydown=v=>{if(v.key==='ArrowLeft')z(n-1);if(v.key==='ArrowRight')z(n+1)};
+</script>
 </body>
 </html>
