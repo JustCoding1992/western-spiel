@@ -25,13 +25,20 @@ ul{list-style:none}
 li{padding:8px 0;border-bottom:1px dashed var(--line)}
 time{display:inline-block;min-width:110px;color:var(--accent)}
 footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
-.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
-.gal img{aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:4px}
-dialog{margin:auto;width:min(96vw,1200px);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px}
-dialog::backdrop{background:#000d}
-dialog img{max-height:78vh;object-fit:contain}
-.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px}
-dialog button{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.buehne{position:relative;background:#0e0a07;border:1px solid var(--line);border-radius:6px;height:min(66vh,620px);touch-action:pan-y}
+.buehne>img{width:100%;height:100%;object-fit:contain}
+.pfeil{position:absolute;top:50%;transform:translateY(-50%);background:#000a;font-size:1.4rem;padding:14px 16px}
+.pfeil.l{left:8px}.pfeil.r{right:8px}
+.voll{position:absolute;right:8px;top:8px;background:#000a;font-size:.85rem}
+.buehne:fullscreen{height:100%;border:0}
+.unter{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;color:var(--muted)}
+.leiste{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.leiste button{flex:0 0 108px;height:76px;padding:0;overflow:hidden;opacity:.55}
+.leiste button[aria-current=true]{opacity:1;border:2px solid var(--accent)}
+.leiste img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -53,53 +60,16 @@ dialog button{font:inherit;background:var(--bg);color:var(--text);border:1px sol
 </section>
 
 <section>
-<h2>Aus dem laufenden Testlevel</h2>
-<figure><video controls preload="metadata" poster="img/haus_aussen.jpg" src="video/gewehr_spieltest_stumm.mp4"></video>
-<figcaption>Spieltest Repetiergewehr: zielen, laden, schießen, ansehen</figcaption></figure>
-<div class="grid">
-<figure><img src="img/haus_laden.jpg" alt="Innenraum eines Ladens mit Theke und Regalen"><figcaption>Testhaus: Laden von innen</figcaption></figure>
-<figure><img src="img/haus_einsturz.jpg" alt="Holzhaus mit eingestürzter Seitenwand"><figcaption>Zerstörungsphysik: eingestürzte Seitenwand</figcaption></figure>
-</div>
-</section>
-
-<section>
-<h2>Eigene Assets</h2>
-<figure class="wide"><img src="img/gewehr.jpg" alt="Repetiergewehr, Seitenansicht"><figcaption>Repetiergewehr 1873 (Rendering)</figcaption></figure>
-<div class="grid">
-<figure><img src="img/gehaeuse.jpg" alt="Gehäuse und Hebel des Gewehrs"><figcaption>Gehäuse und Unterhebel</figcaption></figure>
-<figure><img src="img/revolver.jpg" alt="Revolver"><figcaption>Revolver 1873</figcaption></figure>
-<figure><img src="img/haus_front.jpg" alt="Western-Laden mit Veranda"><figcaption>Testhaus mit Veranda (Rendering)</figcaption></figure>
-</div>
-<figure class="wide"><img src="img/gravur.jpg" alt="Laufbeschriftung Ashgrove Repeating Arms Co."><figcaption>Erfundener Hersteller statt echter Marken</figcaption></figure>
-<div class="grid">
-<figure><img src="img/sattel.jpg" alt="Ledersattel"><figcaption>Sattel (mit KI erzeugt)</figcaption></figure>
-<figure><img src="img/blasebalg.jpg" alt="Blasebalg"><figcaption>Blasebalg (mit KI erzeugt)</figcaption></figure>
-<figure><img src="img/hammer.jpg" alt="Schmiedehammer"><figcaption>Schmiedehammer (mit KI erzeugt)</figcaption></figure>
-</div>
-</section>
-
-<section>
 <h2>Bildergalerie</h2>
-<div class="gal">
-<a href="img/galerie/beschuss.jpg" data-c="Beschuss im Testlevel"><img src="img/galerie/klein/beschuss.jpg" alt="Beschuss im Testlevel" loading="lazy"></a>
-<a href="img/galerie/einsturz.jpg" data-c="Haus nach dem Einsturz"><img src="img/galerie/klein/einsturz.jpg" alt="Haus nach dem Einsturz" loading="lazy"></a>
-<a href="img/galerie/veranda.jpg" data-c="Testhaus: Veranda"><img src="img/galerie/klein/veranda.jpg" alt="Testhaus: Veranda" loading="lazy"></a>
-<a href="img/galerie/fahndung.jpg" data-c="Testhaus: Steckbrief an der Veranda"><img src="img/galerie/klein/fahndung.jpg" alt="Testhaus: Steckbrief an der Veranda" loading="lazy"></a>
-<a href="img/galerie/rueckseite.jpg" data-c="Testhaus: Rückseite"><img src="img/galerie/klein/rueckseite.jpg" alt="Testhaus: Rückseite" loading="lazy"></a>
-<a href="img/galerie/laden.jpg" data-c="Testhaus: Ladenraum"><img src="img/galerie/klein/laden.jpg" alt="Testhaus: Ladenraum" loading="lazy"></a>
-<a href="img/galerie/hinterzimmer.jpg" data-c="Testhaus: Hinterzimmer"><img src="img/galerie/klein/hinterzimmer.jpg" alt="Testhaus: Hinterzimmer" loading="lazy"></a>
-<a href="img/galerie/kammer.jpg" data-c="Repetiergewehr: offene Kammer"><img src="img/galerie/klein/kammer.jpg" alt="Repetiergewehr: offene Kammer" loading="lazy"></a>
-<a href="img/galerie/hahn.jpg" data-c="Repetiergewehr: Hahn"><img src="img/galerie/klein/hahn.jpg" alt="Repetiergewehr: Hahn" loading="lazy"></a>
-<a href="img/galerie/visier.jpg" data-c="Repetiergewehr: Visier"><img src="img/galerie/klein/visier.jpg" alt="Repetiergewehr: Visier" loading="lazy"></a>
-<a href="img/galerie/muendung.jpg" data-c="Repetiergewehr: Mündung"><img src="img/galerie/klein/muendung.jpg" alt="Repetiergewehr: Mündung" loading="lazy"></a>
-<a href="img/galerie/schaft.jpg" data-c="Repetiergewehr: Schaft"><img src="img/galerie/klein/schaft.jpg" alt="Repetiergewehr: Schaft" loading="lazy"></a>
-<a href="img/galerie/revolver_seite.jpg" data-c="Revolver: Seitenansicht"><img src="img/galerie/klein/revolver_seite.jpg" alt="Revolver: Seitenansicht" loading="lazy"></a>
-<a href="img/galerie/trommel.jpg" data-c="Revolver: Trommel"><img src="img/galerie/klein/trommel.jpg" alt="Revolver: Trommel" loading="lazy"></a>
-<a href="img/galerie/griff.jpg" data-c="Revolver: Griff"><img src="img/galerie/klein/griff.jpg" alt="Revolver: Griff" loading="lazy"></a>
-<a href="img/galerie/holzstapel.jpg" data-c="Holzstapel (mit KI erzeugt)"><img src="img/galerie/klein/holzstapel.jpg" alt="Holzstapel (mit KI erzeugt)" loading="lazy"></a>
-<a href="img/galerie/waschschuessel.jpg" data-c="Waschschüssel mit Krug (mit KI erzeugt)"><img src="img/galerie/klein/waschschuessel.jpg" alt="Waschschüssel mit Krug (mit KI erzeugt)" loading="lazy"></a>
-<a href="img/galerie/spucknapf.jpg" data-c="Spucknapf (mit KI erzeugt)"><img src="img/galerie/klein/spucknapf.jpg" alt="Spucknapf (mit KI erzeugt)" loading="lazy"></a>
+<div class="filter" id="filter"></div>
+<div class="buehne" id="buehne">
+<img id="gross" alt="">
+<button class="pfeil l" id="zur" aria-label="Voriges Bild">&#10094;</button>
+<button class="pfeil r" id="vor" aria-label="Nächstes Bild">&#10095;</button>
+<button class="voll" id="voll">Vollbild</button>
 </div>
+<div class="unter"><span id="text"></span><span id="zahl"></span></div>
+<div class="leiste" id="leiste"></div>
 </section>
 
 <section>
@@ -125,14 +95,21 @@ dialog button{font:inherit;background:var(--bg);color:var(--text);border:1px sol
 
 <footer>Alle Bilder zeigen einen frühen Entwicklungsstand. Die Arme in den Spielszenen sind Platzhalter aus der Unreal-Vorlage. Bei der Erstellung der Assets werden KI-Werkzeuge eingesetzt. Haustexturen: Poly Haven (CC0). Unreal Engine ist eine Marke von Epic Games, Inc.</footer>
 </main>
-<dialog id="lb"><img id="lbi" alt=""><div class="bar"><button id="zur" aria-label="Voriges Bild">&#8592;</button><span id="lbc"></span><button id="vor" aria-label="Nächstes Bild">&#8594;</button><button id="zu">Schließen</button></div></dialog>
 <script>
-const a=[...document.querySelectorAll('.gal a')],d=document.getElementById('lb');let n=0;
-function z(i){n=(i+a.length)%a.length;lbi.src=a[n].getAttribute('href');lbi.alt=lbc.textContent=a[n].dataset.c}
-a.forEach((e,i)=>e.onclick=v=>{v.preventDefault();z(i);d.showModal()});
-zur.onclick=()=>z(n-1);vor.onclick=()=>z(n+1);zu.onclick=()=>d.close();
-d.onclick=v=>{if(v.target===d)d.close()};
-d.onkeydown=v=>{if(v.key==='ArrowLeft')z(n-1);if(v.key==='ArrowRight')z(n+1)};
+const B=[["spiel", "spiel_000.jpg", "Gewehr: Zielen über die Visierung"], ["spiel", "spiel_001.jpg", "Gewehr: Repetieren"], ["spiel", "spiel_002.jpg", "Gewehr: Laden"], ["spiel", "spiel_003.jpg", "Gewehr: Kolbenschlag"], ["spiel", "spiel_004.jpg", "Gewehr: Ladehemmung"], ["spiel", "spiel_005.jpg", "Gewehr: Ansehen"], ["spiel", "spiel_006.jpg", "Revolver: Schuss"], ["spiel", "spiel_007.jpg", "Revolver: Hülsen auswerfen"], ["spiel", "spiel_008.jpg", "Revolver: Nachladen"], ["spiel", "spiel_009.jpg", "Revolver nach dem Laden"], ["spiel", "spiel_010.jpg", "Testhaus in der Engine"], ["spiel", "spiel_011.jpg", "Laden in der Engine"], ["spiel", "spiel_012.jpg", "Beschuss"], ["spiel", "spiel_013.jpg", "Zerstörungsphysik: Seitenwand"], ["spiel", "spiel_014.jpg", "Haus nach dem Einsturz"], ["haus", "haus_015.jpg", "Testhaus: Vorderansicht"], ["haus", "haus_016.jpg", "Testhaus: Veranda"], ["haus", "haus_017.jpg", "Testhaus: Steckbrief an der Veranda"], ["haus", "haus_018.jpg", "Testhaus: Rückseite"], ["haus", "haus_019.jpg", "Testhaus: Ladenraum"], ["haus", "haus_020.jpg", "Testhaus: Hinterzimmer"], ["waffen", "waffen_021.jpg", "Repetiergewehr: Seitenansicht"], ["waffen", "waffen_022.jpg", "Repetiergewehr: linke Seite"], ["waffen", "waffen_023.jpg", "Repetiergewehr: Gehäuse"], ["waffen", "waffen_024.jpg", "Repetiergewehr: offene Kammer"], ["waffen", "waffen_025.jpg", "Repetiergewehr: Hahn"], ["waffen", "waffen_026.jpg", "Repetiergewehr: Visier"], ["waffen", "waffen_027.jpg", "Repetiergewehr: Mündung"], ["waffen", "waffen_028.jpg", "Repetiergewehr: Schaft"], ["waffen", "waffen_029.jpg", "Repetiergewehr: Herstellerschrift"], ["waffen", "waffen_030.jpg", "Revolver: Ansicht"], ["waffen", "waffen_031.jpg", "Revolver: Seitenansicht"], ["waffen", "waffen_032.jpg", "Revolver: zweite Ansicht"], ["waffen", "waffen_033.jpg", "Revolver: Trommel"], ["waffen", "waffen_034.jpg", "Revolver: Griff"], ["requisiten", "requisiten_035.jpg", "Geldbeutel (mit KI erzeugt)"], ["requisiten", "requisiten_036.jpg", "Feldflasche (mit KI erzeugt)"], ["requisiten", "requisiten_037.jpg", "Heuballen (mit KI erzeugt)"], ["requisiten", "requisiten_038.jpg", "Holzstapel (mit KI erzeugt)"], ["requisiten", "requisiten_039.jpg", "Misthaufen (mit KI erzeugt)"], ["requisiten", "requisiten_040.jpg", "Milchkanne (mit KI erzeugt)"], ["requisiten", "requisiten_041.jpg", "Seilrolle (mit KI erzeugt)"], ["requisiten", "requisiten_042.jpg", "Hackklotz (mit KI erzeugt)"], ["requisiten", "requisiten_043.jpg", "Grabstein (mit KI erzeugt)"], ["requisiten", "requisiten_044.jpg", "Waschschüssel mit Krug (mit KI erzeugt)"], ["requisiten", "requisiten_045.jpg", "Wanduhr (mit KI erzeugt)"], ["requisiten", "requisiten_046.jpg", "Standuhr (mit KI erzeugt)"], ["requisiten", "requisiten_047.jpg", "Kleiderhaken mit Mantel (mit KI erzeugt)"], ["requisiten", "requisiten_048.jpg", "Schneiderpuppe (mit KI erzeugt)"], ["requisiten", "requisiten_049.jpg", "Nähmaschine (mit KI erzeugt)"], ["requisiten", "requisiten_050.jpg", "Stoffballen (mit KI erzeugt)"], ["requisiten", "requisiten_051.jpg", "Kronleuchter (mit KI erzeugt)"], ["requisiten", "requisiten_052.jpg", "Kerzenhalter (mit KI erzeugt)"], ["requisiten", "requisiten_053.jpg", "Kochtopf (mit KI erzeugt)"], ["requisiten", "requisiten_054.jpg", "Pfanne (mit KI erzeugt)"], ["requisiten", "requisiten_055.jpg", "Arzneiflaschen (mit KI erzeugt)"], ["requisiten", "requisiten_056.jpg", "Mikroskop (mit KI erzeugt)"], ["requisiten", "requisiten_057.jpg", "Amboss (mit KI erzeugt)"], ["requisiten", "requisiten_058.jpg", "Blasebalg (mit KI erzeugt)"], ["requisiten", "requisiten_059.jpg", "Schraubstock (mit KI erzeugt)"], ["requisiten", "requisiten_060.jpg", "Buchstapel (mit KI erzeugt)"], ["requisiten", "requisiten_061.jpg", "Papierstapel (mit KI erzeugt)"], ["requisiten", "requisiten_062.jpg", "Geige (mit KI erzeugt)"], ["requisiten", "requisiten_063.jpg", "Banjo (mit KI erzeugt)"], ["requisiten", "requisiten_064.jpg", "Spucknapf (mit KI erzeugt)"], ["requisiten", "requisiten_065.jpg", "Zange (mit KI erzeugt)"], ["requisiten", "requisiten_066.jpg", "Hammer (mit KI erzeugt)"], ["requisiten", "requisiten_067.jpg", "Schaufel (mit KI erzeugt)"], ["requisiten", "requisiten_068.jpg", "Spitzhacke (mit KI erzeugt)"], ["requisiten", "requisiten_069.jpg", "Lasso (mit KI erzeugt)"], ["requisiten", "requisiten_070.jpg", "Sattel (mit KI erzeugt)"], ["requisiten", "requisiten_071.jpg", "Satteltasche (mit KI erzeugt)"], ["requisiten", "requisiten_072.jpg", "Brot (mit KI erzeugt)"], ["requisiten", "requisiten_073.jpg", "Schinken (mit KI erzeugt)"], ["requisiten", "requisiten_074.jpg", "Tabakdose (mit KI erzeugt)"], ["requisiten", "requisiten_075.jpg", "Verbandsrolle (mit KI erzeugt)"], ["requisiten", "requisiten_076.jpg", "Schlüsselbund (mit KI erzeugt)"], ["requisiten", "requisiten_077.jpg", "Fellbündel (mit KI erzeugt)"], ["requisiten", "requisiten_078.jpg", "Knochenhaufen (mit KI erzeugt)"], ["requisiten", "requisiten_079.jpg", "Lagerfeuerstelle (mit KI erzeugt)"], ["requisiten", "requisiten_080.jpg", "Barbierstuhl (mit KI erzeugt)"], ["requisiten", "requisiten_081.jpg", "Kanonenofen (mit KI erzeugt)"], ["requisiten", "requisiten_082.jpg", "Truhe (mit KI erzeugt)"]],K=[['alle','Alle'],['spiel','Aus dem Spiel'],['haus','Testhaus'],['waffen','Waffen'],['requisiten','Requisiten']];
+const $=i=>document.getElementById(i);let l=B,n=0;
+function zeige(i){n=(i+l.length)%l.length;const[,f,c]=l[n];$('gross').src='img/galerie/'+f;$('gross').alt=$('text').textContent=c;$('zahl').textContent=(n+1)+' / '+l.length;
+[...$('leiste').children].forEach((e,j)=>e.setAttribute('aria-current',j===n));const t=$('leiste').children[n];$('leiste').scrollTo({left:t.offsetLeft-$('leiste').offsetLeft-$('leiste').clientWidth/2+54,behavior:'smooth'});
+new Image().src='img/galerie/'+l[(n+1)%l.length][1]}
+function waehle(k){l=k==='alle'?B:B.filter(b=>b[0]===k);[...$('filter').children].forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===k));
+$('leiste').replaceChildren(...l.map(([,f,c],i)=>{const b=document.createElement('button'),m=new Image();m.loading='lazy';m.src='img/galerie/klein/'+f;m.alt=c;b.append(m);b.onclick=()=>zeige(i);return b}));zeige(0)}
+K.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=t+' ('+(k==='alle'?B.length:B.filter(x=>x[0]===k).length)+')';b.onclick=()=>waehle(k);$('filter').append(b)});
+$('zur').onclick=()=>zeige(n-1);$('vor').onclick=()=>zeige(n+1);$('gross').onclick=()=>zeige(n+1);
+$('voll').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('buehne').requestFullscreen?.();
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zeige(n-1);if(e.key==='ArrowRight')zeige(n+1)});
+let x=null;$('buehne').addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+$('buehne').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)zeige(n+(d<0?1:-1))});
+waehle('alle');
 </script>
 </body>
 </html>
