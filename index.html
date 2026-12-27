@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western-Spiel – Entwicklungsstand</title>
+<style>
+:root{--bg:#1b140f;--card:#261c15;--line:#4a3728;--text:#efe3cf;--muted:#b9a68a;--accent:#d99a4e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Georgia,serif}
+header{min-height:78vh;display:flex;align-items:flex-end;background:linear-gradient(transparent 35%,var(--bg)),url(img/haus_aussen.jpg) center/cover}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;text-shadow:0 2px 14px #000}
+h2{color:var(--accent);font-size:1.7rem;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+header p{text-shadow:0 1px 8px #000;padding:10px 0 26px}
+section{padding:42px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
+figure,.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card{padding:16px}
+img,video{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;color:var(--muted);font-size:.9rem}
+.wide{margin-top:18px}
+b.n{display:block;font-size:2rem;color:var(--accent)}
+ul{list-style:none}
+li{padding:8px 0;border-bottom:1px dashed var(--line)}
+time{display:inline-block;min-width:110px;color:var(--accent)}
+footer{color:var(--muted);font-size:.85rem;padding:46px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Western-Spiel</h1>
+<p>Arbeitstitel · Open-World-Western in der Ich-Perspektive für PC · Unreal Engine 5.9<br>In Entwicklung. Stand: 27. Dezember 2026</p>
+</div></header>
+<main class="wrap">
+
+<section>
+<h2>Worum es geht</h2>
+<p>Die Spielfigur kommt um 1900 mit dem Zug in der Wüstenstadt Santa Rufina an und arbeitet sich vom Tellerwäscher zum Ölmagnaten hoch. Wir sind ein Hobbyteam aus zwei Personen und entwickeln mit KI-Unterstützung.</p>
+<div class="grid">
+<div class="card"><b class="n">2</b>Schusswaffen im Testlevel spielbar: Revolver und Repetiergewehr</div>
+<div class="card"><b class="n">50</b>Requisiten in Unreal importiert</div>
+<div class="card"><b class="n">23</b>Gebäude im Stadtplan vorgesehen</div>
+<div class="card"><b class="n">12</b>Waffen mit eigenem Entwurfsblatt</div>
+</div>
+</section>
+
+<section>
+<h2>Aus dem laufenden Testlevel</h2>
+<figure><video controls preload="metadata" poster="img/haus_aussen.jpg" src="video/gewehr_spieltest.mp4"></video>
+<figcaption>Spieltest Repetiergewehr: zielen, laden, schießen, ansehen</figcaption></figure>
+<div class="grid">
+<figure><img src="img/haus_laden.jpg" alt="Innenraum eines Ladens mit Theke und Regalen"><figcaption>Testhaus: Laden von innen</figcaption></figure>
+<figure><img src="img/haus_einsturz.jpg" alt="Holzhaus mit eingestürzter Seitenwand"><figcaption>Zerstörungsphysik: eingestürzte Seitenwand</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>Eigene Assets</h2>
+<figure class="wide"><img src="img/gewehr.jpg" alt="Repetiergewehr, Seitenansicht"><figcaption>Repetiergewehr 1873 (Rendering)</figcaption></figure>
+<div class="grid">
+<figure><img src="img/gehaeuse.jpg" alt="Gehäuse und Hebel des Gewehrs"><figcaption>Gehäuse und Unterhebel</figcaption></figure>
+<figure><img src="img/revolver.jpg" alt="Revolver"><figcaption>Revolver 1873</figcaption></figure>
+<figure><img src="img/haus_front.jpg" alt="Western-Laden mit Veranda"><figcaption>Testhaus mit Veranda (Rendering)</figcaption></figure>
+</div>
+<figure class="wide"><img src="img/gravur.jpg" alt="Laufbeschriftung Ashgrove Repeating Arms Co."><figcaption>Erfundener Hersteller statt echter Marken</figcaption></figure>
+<div class="grid">
+<figure><img src="img/sattel.jpg" alt="Ledersattel"><figcaption>Sattel (mit KI erzeugt)</figcaption></figure>
+<figure><img src="img/blasebalg.jpg" alt="Blasebalg"><figcaption>Blasebalg (mit KI erzeugt)</figcaption></figure>
+<figure><img src="img/hammer.jpg" alt="Schmiedehammer"><figcaption>Schmiedehammer (mit KI erzeugt)</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>Fortschritt</h2>
+<ul>
+<li><time>21.12.2026</time>Entwicklungsleitfaden mit Kernfunktionen und Phasenplan</li>
+<li><time>22.12.2026</time>Spielprojekt in Unreal Engine 5.9 angelegt</li>
+<li><time>23.12.2026</time>Zerstörbares Testhaus und Revolver im Testlevel; Stadtplan festgelegt</li>
+<li><time>25.–27.12.2026</time>Entwurfsblätter für die Gebäude der Stadt</li>
+<li><time>27.12.2026</time>Repetiergewehr spielbar, 50 Requisiten importiert, gemeinsame Versionskontrolle eingerichtet</li>
+</ul>
+</section>
+
+<section>
+<h2>Geplant</h2>
+<div class="grid">
+<div class="card">Bewegung mit Gewicht und Ausdauer, Attribute steigen durch Benutzung</div>
+<div class="card">Quests, Geld, Bank und später eigener Besitz</div>
+<div class="card">Startstadt mit begehbaren Gebäuden, Bahnhof und Zug</div>
+<div class="card">Pferde, Fahndung durch den Sheriff, Tagesabläufe der Bewohner</div>
+</div>
+</section>
+
+<footer>Alle Bilder zeigen einen frühen Entwicklungsstand. Die Arme in den Spielszenen sind Platzhalter aus der Unreal-Vorlage. Bei der Erstellung der Assets werden KI-Werkzeuge eingesetzt. Haustexturen: Poly Haven (CC0). Unreal Engine ist eine Marke von Epic Games, Inc.</footer>
+</main>
+</body>
+</html>
